@@ -75,6 +75,14 @@ window.addEventListener('hashchange', updateActiveSection);
 window.addEventListener('load', updateActiveSection);
 updateActiveSection();
 
+// Close a dialog only when the click lands outside its visible bounds.
+function onBackdropClick(dialog, close = () => dialog.close()) {
+  dialog.addEventListener('click', (event) => {
+    const bounds = dialog.getBoundingClientRect();
+    if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right
+        || event.clientY < bounds.top || event.clientY > bounds.bottom)) close();
+  });
+}
 const resumeDialog = document.querySelector('#resume-dialog');
 const downloadResume = document.querySelector('#download-resume');
 
@@ -88,14 +96,7 @@ document.querySelector('#cancel-resume').addEventListener('click', () => {
   resumeDialog.close();
 });
 
-resumeDialog.addEventListener('click', (event) => {
-  const bounds = resumeDialog.getBoundingClientRect();
-  if (event.target === resumeDialog
-      && (event.clientX < bounds.left || event.clientX > bounds.right
-        || event.clientY < bounds.top || event.clientY > bounds.bottom)) {
-    resumeDialog.close();
-  }
-});
+onBackdropClick(resumeDialog);
 
 resumeDialog.addEventListener('close', () => {
   downloadResume.focus({ preventScroll: true });
@@ -129,14 +130,29 @@ caseStudy.addEventListener('cancel', (event) => {
   event.preventDefault();
   closeCaseStudy();
 });
-caseStudy.addEventListener('click', (event) => {
-  const bounds = caseStudy.getBoundingClientRect();
-  if (event.target === caseStudy && (event.clientX < bounds.left || event.clientX > bounds.right
-      || event.clientY < bounds.top || event.clientY > bounds.bottom)) closeCaseStudy();
+onBackdropClick(caseStudy, closeCaseStudy);
+
+const vaProjects = document.querySelector('#va-projects-dialog');
+const vaProjectsTrigger = document.querySelector('#view-va-projects');
+let vaProjectsOverflow = '';
+vaProjectsTrigger.addEventListener('click', () => {
+  vaProjectsOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  vaProjects.showModal();
+  vaProjects.scrollTop = 0;
 });
+vaProjects.addEventListener('close', () => {
+  document.body.style.overflow = vaProjectsOverflow;
+  vaProjectsTrigger.focus({ preventScroll: true });
+});
+document.querySelector('#close-va-projects').addEventListener('click', () => vaProjects.close());
+onBackdropClick(vaProjects);
 
 // One shared screenshot list powers the carousel and native modal dialog.
-const shots = [...document.querySelectorAll('.servitech-shot')];
+let shots = [...document.querySelectorAll('#servitech-case-study .servitech-shot')];
+const originalShots = shots;
+const calendarShots = [...document.querySelectorAll('.calendar-shot')];
+let statusElement = document.querySelector('#gallery-status');
 const lightbox = document.querySelector('#servitech-lightbox');
 const lightboxImage = document.querySelector('#lightbox-image');
 const imageViewport = document.querySelector('.servitech-image-viewport');
@@ -160,7 +176,7 @@ function renderGallery() {
     else shot.removeAttribute('aria-current');
     shot.setAttribute('aria-label', `Enlarge ${shot.querySelector('img').alt}`);
   });
-  document.querySelector('#gallery-status').textContent = `${activeShot + 1} / ${shots.length} · ${shots[activeShot].querySelector('img').alt}`;
+  statusElement.textContent = `${activeShot + 1} / ${shots.length} · ${shots[activeShot].querySelector('img').alt}`;
 }
 
 function renderZoom() {
@@ -192,14 +208,17 @@ function showScreenshot(index) {
 }
 
 document.querySelector('#gallery-prev').addEventListener('click', () => {
+  selectServitech();
   activeShot = wrapShot(activeShot - 1);
   renderGallery();
 });
 document.querySelector('#gallery-next').addEventListener('click', () => {
+  selectServitech();
   activeShot = wrapShot(activeShot + 1);
   renderGallery();
 });
-shots.forEach((shot, index) => shot.addEventListener('click', () => {
+originalShots.forEach((shot, index) => shot.addEventListener('click', () => {
+  selectServitech();
   returnFocus = shot;
   savedOverflow = document.body.style.overflow;
   document.body.style.overflow = 'hidden';
@@ -242,3 +261,185 @@ lightbox.addEventListener('cancel', (event) => {
 compactGallery.addEventListener('change', renderGallery);
 new ResizeObserver(renderZoom).observe(imageViewport);
 renderGallery();
+
+// Reuse the case study carousel and viewer for the calendar project.
+const calendarDialog = document.querySelector('#calendar-project-dialog');
+const calendarTrigger = document.querySelector('#view-calendar-project');
+let calendarIndex = 0;
+let servitechIndex = activeShot;
+function selectServitech() {
+  if (shots !== originalShots) {
+    shots = originalShots;
+    statusElement = document.querySelector('#gallery-status');
+    activeShot = servitechIndex;
+  }
+}
+function selectCalendar() {
+  if (shots !== calendarShots) servitechIndex = activeShot;
+  shots = calendarShots;
+  statusElement = document.querySelector('#calendar-status');
+  activeShot = calendarIndex;
+}
+calendarTrigger.addEventListener('click', () => {
+  selectCalendar();
+  renderGallery();
+  calendarDialog.showModal();
+  calendarDialog.scrollTop = 0;
+});
+document.querySelector('#close-calendar-project').addEventListener('click', () => calendarDialog.close());
+calendarDialog.addEventListener('close', () => {
+  selectServitech();
+  calendarTrigger.focus({ preventScroll: true });
+});
+onBackdropClick(calendarDialog);
+function moveCalendar(direction) {
+  selectCalendar();
+  calendarIndex = wrapShot(calendarIndex + direction);
+  activeShot = calendarIndex;
+  renderGallery();
+}
+document.querySelector('#calendar-prev').addEventListener('click', () => moveCalendar(-1));
+document.querySelector('#calendar-next').addEventListener('click', () => moveCalendar(1));
+calendarShots.forEach((shot, index) => shot.addEventListener('click', () => {
+  if (index !== calendarIndex) { calendarIndex = index; selectCalendar(); renderGallery(); return; }
+  selectCalendar();
+  returnFocus = shot;
+  savedOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  lightbox.showModal();
+  showScreenshot(index);
+}));
+// CRM shares the existing gallery renderer and full-size screenshot viewer.
+const crmDialog = document.querySelector('#crm-project-dialog');
+const crmTrigger = document.querySelector('#view-crm-project');
+const crmShots = [...document.querySelectorAll('.crm-shot')];
+let crmIndex = 0;
+function selectCrm() {
+  if (shots === originalShots) servitechIndex = activeShot;
+  shots = crmShots;
+  statusElement = document.querySelector('#crm-status');
+  activeShot = crmIndex;
+}
+crmTrigger.addEventListener('click', () => {
+  crmIndex = 0;
+  selectCrm();
+  renderGallery();
+  crmDialog.showModal();
+  crmDialog.scrollTop = 0;
+});
+document.querySelector('#close-crm-project').addEventListener('click', () => crmDialog.close());
+crmDialog.addEventListener('close', () => {
+  selectServitech();
+  crmTrigger.focus({ preventScroll: true });
+});
+onBackdropClick(crmDialog);
+function moveCrm(direction) {
+  selectCrm();
+  crmIndex = wrapShot(crmIndex + direction);
+  activeShot = crmIndex;
+  renderGallery();
+}
+document.querySelector('#crm-prev').addEventListener('click', () => moveCrm(-1));
+document.querySelector('#crm-next').addEventListener('click', () => moveCrm(1));
+crmShots.forEach((shot, index) => shot.addEventListener('click', () => {
+  if (index !== crmIndex) { crmIndex = index; selectCrm(); renderGallery(); return; }
+  selectCrm();
+  returnFocus = shot;
+  savedOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  lightbox.showModal();
+  showScreenshot(index);
+}));
+const leadDialog = document.querySelector('#lead-project-dialog');
+const leadTrigger = document.querySelector('#view-lead-project');
+const leadPreview = leadDialog.querySelector('.lead-sheet-preview');
+leadTrigger.addEventListener('click', () => {
+  if (!leadPreview.src) leadPreview.src = leadPreview.dataset.src;
+  leadDialog.showModal();
+  leadDialog.scrollTop = 0;
+});
+document.querySelector('#close-lead-project').addEventListener('click', () => leadDialog.close());
+leadDialog.addEventListener('close', () => leadTrigger.focus({ preventScroll: true }));
+onBackdropClick(leadDialog);
+const financialDialog = document.querySelector('#financial-project-dialog');
+const financialTrigger = document.querySelector('#view-financial-project');
+const invoiceViewer = document.querySelector('#invoice-viewer');
+const invoicePreview = document.querySelector('#invoice-preview');
+const invoicePreviewButton = document.querySelector('#invoice-preview-button');
+const invoiceOpen = document.querySelector('#invoice-open');
+function markInvoiceUnavailable() {
+  invoicePreviewButton.hidden = true;
+  document.querySelector('#invoice-unavailable').hidden = false;
+  invoiceOpen.disabled = true;
+}
+invoicePreview.addEventListener('error', markInvoiceUnavailable);
+if (invoicePreview.complete && !invoicePreview.naturalWidth) markInvoiceUnavailable();
+financialTrigger.addEventListener('click', () => {
+  financialDialog.querySelectorAll('iframe[data-src]').forEach((frame) => { if (!frame.src) frame.src = frame.dataset.src; });
+  financialDialog.showModal();
+  financialDialog.scrollTop = 0;
+});
+document.querySelector('#close-financial-project').addEventListener('click', () => financialDialog.close());
+financialDialog.addEventListener('close', () => financialTrigger.focus({ preventScroll: true }));
+onBackdropClick(financialDialog);
+let invoiceOpener;
+function openInvoice(event) { invoiceOpener = event.currentTarget; invoiceViewer.showModal(); }
+invoicePreviewButton.addEventListener('click', openInvoice);
+invoiceOpen.addEventListener('click', openInvoice);
+document.querySelector('#close-invoice-viewer').addEventListener('click', () => invoiceViewer.close());
+invoiceViewer.addEventListener('close', () => invoiceOpener?.focus({ preventScroll: true }));
+const socialDialog = document.querySelector('#social-project-dialog');
+const socialTrigger = document.querySelector('#view-social-project');
+const socialShots = [...document.querySelectorAll('.social-shot')];
+let socialIndex = 0;
+function selectSocial() {
+  if (shots === originalShots) servitechIndex = activeShot;
+  shots = socialShots;
+  statusElement = document.querySelector('#social-status');
+  activeShot = socialIndex;
+}
+socialTrigger.addEventListener('click', () => {
+  socialIndex = 0;
+  selectSocial();
+  renderGallery();
+  socialDialog.showModal();
+  socialDialog.scrollTop = 0;
+});
+document.querySelector('#close-social-project').addEventListener('click', () => socialDialog.close());
+socialDialog.addEventListener('close', () => {
+  selectServitech();
+  socialTrigger.focus({ preventScroll: true });
+});
+onBackdropClick(socialDialog);
+function moveSocial(direction) {
+  selectSocial();
+  socialIndex = wrapShot(socialIndex + direction);
+  activeShot = socialIndex;
+  renderGallery();
+}
+document.querySelector('#social-prev').addEventListener('click', () => moveSocial(-1));
+document.querySelector('#social-next').addEventListener('click', () => moveSocial(1));
+socialShots.forEach((shot, index) => shot.addEventListener('click', () => {
+  if (index !== socialIndex) { socialIndex = index; selectSocial(); renderGallery(); return; }
+  selectSocial();
+  returnFocus = shot;
+  savedOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  lightbox.showModal();
+  showScreenshot(index);
+}));
+const featuredDialog = document.querySelector('#featured-projects-dialog');
+const featuredTrigger = document.querySelector('#view-featured-projects');
+let featuredOverflow = '';
+featuredTrigger.addEventListener('click', () => {
+  featuredOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  featuredDialog.showModal();
+  featuredDialog.scrollTop = 0;
+});
+document.querySelector('#close-featured-projects').addEventListener('click', () => featuredDialog.close());
+featuredDialog.addEventListener('close', () => {
+  document.body.style.overflow = featuredOverflow;
+  featuredTrigger.focus({ preventScroll: true });
+});
+onBackdropClick(featuredDialog);

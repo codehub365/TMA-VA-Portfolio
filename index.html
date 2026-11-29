@@ -59,8 +59,7 @@
         <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#development">Development</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact">Contacts</a></li>
       </ul>
 
     </nav>
@@ -111,7 +110,7 @@
               <span>View Resume</span>
             </button>
 
-            <button class="btn btn-outline" type="button">
+            <button class="btn btn-outline" id="view-featured-projects" type="button" aria-haspopup="dialog" aria-controls="featured-projects-dialog">
               <img
                 src="assets/images/view_projects.png"
                 alt=""
@@ -221,44 +220,41 @@
     <section id="skills" class="skills-section" aria-labelledby="skills-title">
       <div class="container">
         <h2 id="skills-title" class="section-title">Skills &amp; Tools</h2>
-        <p class="skills-description">
-          The tools and methods I use to clean, explore, and communicate data - kept up to date as my training progresses.
-        </p>
-
+        <p class="skills-description">A combination of analytical, administrative, creative, and technical skills developed through hands-on projects and professional training.</p>
         <div class="skills-grid">
           <article class="skill-card">
-            <img src="assets/images/program_icon.png" alt="" class="skill-icon" width="36" height="36">
-            <h3>Programming &amp; Data Analysis</h3>
-            <ul role="list">
-              <li>Python</li>
-              <li>Pandas</li>
-              <li>SQL</li>
-            </ul>
+            <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 17v-5h3v5M12 17V7h3v10M17 17V4h3v13"/></svg>
+            <h3>Data Analytics &amp; Reporting</h3>
+            <ul role="list"><li>Microsoft Excel</li><li>Google Sheets</li><li>Power BI</li><li>Python (Basic)</li><li>SQL (Basic)</li><li>Data Cleaning &amp; Visualization</li></ul>
           </article>
-
           <article class="skill-card">
-            <img src="assets/images/analytics.png" alt="" class="skill-icon" width="36" height="36">
-            <h3>Data Visualization &amp; Reporting</h3>
-            <ul role="list">
-              <li>Microsoft Excel</li>
-              <li>Power BI</li>
-            </ul>
+            <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 14h2M12 14h2M7 18h2M12 18h2"/></svg>
+            <h3>Administrative &amp; Productivity</h3>
+            <ul role="list"><li>Microsoft Office</li><li>Google Workspace</li><li>Calendly</li><li>Trello</li><li>Calendar &amp; Task Management</li></ul>
           </article>
-
           <article class="skill-card">
-            <img src="assets/images/bulb.png" alt="" class="skill-icon" width="36" height="36">
-            <h3>Core Analytical Skills</h3>
-            <ul role="list">
-              <li>Data Cleaning</li>
-              <li>Exploratory Data Analysis</li>
-              <li>Data Visualization</li>
-              <li>Data Interpretation</li>
-            </ul>
+            <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"/></svg>
+            <h3>CRM &amp; Lead Generation</h3>
+            <ul role="list"><li>HubSpot CRM</li><li>Lead Generation</li><li>Web &amp; Market Research</li><li>Contact &amp; Deal Management</li></ul>
+          </article>
+          <article class="skill-card">
+            <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4a2 2 0 0 0 2 2h3l3 5h3l-2-5 7 3V5l-9 4H5a2 2 0 0 0-2 1zM19 9a4 4 0 0 1 0 6"/></svg>
+            <h3>Social Media &amp; Graphic Design</h3>
+            <ul role="list"><li>Canva</li><li>Meta Business Suite</li><li>Content Creation</li><li>Content Planning &amp; Scheduling</li></ul>
+          </article>
+          <article class="skill-card">
+            <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5-6 7 6 7M16 5l6 7-6 7M14 3l-4 18"/></svg>
+            <h3>Web Development &amp; Design</h3>
+            <ul role="list"><li>Figma</li><li>Visual Studio Code</li><li>GitHub</li><li>Base44</li><li>UI/UX Design</li></ul>
+          </article>
+          <article class="skill-card">
+            <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7zM19 16c.2 1.7 1.3 2.8 3 3-1.7.2-2.8 1.3-3 3-.2-1.7-1.3-2.8-3-3 1.7-.2 2.8-1.3 3-3zM5 2v4M3 4h4"/></svg>
+            <h3>AI Tools &amp; Prompt Engineering</h3>
+            <ul role="list"><li>ChatGPT</li><li>OpenAI Codex</li><li>Prompt Engineering</li><li>AI-Assisted Development</li></ul>
           </article>
         </div>
       </div>
     </section>
-
     <!-- EXPERIENCE -->
     <section id="experience" class="experience-section" aria-labelledby="experience-title">
       <div class="container">
@@ -419,44 +415,236 @@
           Training and continuous learning focused on developing practical skills in data analytics and business intelligence.
         </p>
 
-        <article class="experience-card" aria-labelledby="bootcamp-title">
-          <div class="development-header">
-            <div class="experience-header">
-              <div class="experience-icon">
-                <img src="assets/images/exp.png" alt="" width="40" height="40" loading="lazy">
+        <div class="experience-list">
+          <article class="experience-card" aria-labelledby="bootcamp-title">
+            <div class="development-header">
+              <div class="experience-header">
+                <div class="experience-icon">
+                  <img src="assets/images/exp.png" alt="" width="40" height="40" loading="lazy">
+                </div>
+                <div>
+                  <p class="experience-type">Training Program</p>
+                  <h3 id="bootcamp-title">Data Analytics Bootcamp</h3>
+                  <p class="experience-company">Brave Analytics</p>
+                  <p class="experience-dates">Completed: <time datetime="2026-12-19">December 19, 2026</time></p>
+                </div>
               </div>
-              <div>
-                <p class="experience-type">Training Program</p>
-                <h3 id="bootcamp-title">Data Analytics Bootcamp</h3>
-                <p class="experience-company">Brave Analytics</p>
-                <p class="experience-dates">Completed: <time datetime="2026-12-19">December 19, 2026</time></p>
-              </div>
+              <a class="btn btn-primary development-projects" href="#projects">
+                <img src="assets/images/open_folder.png" alt="" class="btn-icon" width="28" height="28">
+                <span>View Projects</span>
+                <span class="development-arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
-            <a class="btn btn-primary development-projects" href="#projects">
-              <img src="assets/images/open_folder.png" alt="" class="btn-icon" width="28" height="28">
-              <span>View Projects</span>
-              <span class="development-arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
 
-          <ul class="experience-details" role="list">
-            <li>Completed hands-on training in data analysis, visualization, and data-driven problem-solving using Excel, Power BI, Python, and SQL.</li>
-            <li>Applied analytical techniques to organize, interpret, and visualize data, transforming findings into meaningful and actionable business insights.</li>
-          </ul>
-          <h4 class="experience-tags-title">Skills Covered</h4>
-          <ul class="experience-tags" aria-label="Skills covered" role="list">
-            <li>Microsoft Excel</li>
-            <li>Power BI</li>
-            <li>Python</li>
-            <li>SQL</li>
-            <li>Data Visualization</li>
-          </ul>
-        </article>
+            <ul class="experience-details" role="list">
+              <li>Completed hands-on training in data analysis, visualization, and data-driven problem-solving using Excel, Power BI, Python, and SQL.</li>
+              <li>Applied analytical techniques to organize, interpret, and visualize data, transforming findings into meaningful and actionable business insights.</li>
+            </ul>
+            <h4 class="experience-tags-title">Skills Covered</h4>
+            <ul class="experience-tags" aria-label="Skills covered" role="list">
+              <li>Microsoft Excel</li>
+              <li>Power BI</li>
+              <li>Python</li>
+              <li>SQL</li>
+              <li>Data Visualization</li>
+            </ul>
+          </article>
+          <article class="experience-card" aria-labelledby="va-training-title">
+            <div class="development-header">
+              <div class="experience-header">
+                <div class="experience-icon">
+                  <img src="assets/images/exp.png" alt="" width="40" height="40" loading="lazy">
+                </div>
+                <div>
+                  <p class="experience-type">Training Program</p>
+                  <h3 id="va-training-title">Virtual Assistant Level III</h3>
+                  <p class="experience-company">Belart Technical Institute</p>
+                  <p class="experience-dates"><time datetime="2026-11">November 2026</time> - <time datetime="2026-12">December 2026</time></p>
+                </div>
+              </div>
+              <button class="btn btn-primary development-projects" id="view-va-projects" type="button" aria-haspopup="dialog" aria-controls="va-projects-dialog">
+                <img src="assets/images/open_folder.png" alt="" class="btn-icon" width="28" height="28">
+                <span>View Projects</span>
+                <span class="development-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <ul class="experience-details" role="list">
+              <li>Hands-on training focused on developing practical virtual assistant skills in administrative support, calendar management, CRM, lead generation, data management, social media management, and digital tools to support business operations.</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- Future sections will be added here -->
 
+    <dialog id="va-projects-dialog" class="servitech-case-study va-projects-dialog" aria-labelledby="va-projects-title">
+      <div class="servitech-case-toolbar"><button id="close-va-projects" type="button" aria-label="Close training projects" autofocus>&times;</button></div>
+      <div class="container">
+        <h2 id="va-projects-title">Virtual Assistant Training Projects</h2>
+        <div class="va-project-grid">
+          <article class="va-project-card">
+            <div class="va-project-action"><button class="btn btn-primary va-project-button" id="view-calendar-project" type="button" aria-haspopup="dialog" aria-controls="calendar-project-dialog"><img src="assets/images/open_folder.png" alt="" width="20" height="20"> View Projects <span aria-hidden="true">↗</span></button></div>
+            <div class="va-project-content"><div class="va-project-icon"><img src="assets/images/calendar.png" alt="" loading="lazy"></div><div><p class="va-project-label">Training Project</p><h3>Calendar &amp; Schedule Management</h3><p class="va-project-description">Managed calendar events, appointments, and task scheduling.</p></div></div>
+            <ul class="va-project-tags" aria-label="Tools"><li>Google Calendar</li><li>Calendly</li><li>Trello</li></ul>
+          </article>
+          <article class="va-project-card">
+            <div class="va-project-action"><button class="btn btn-primary va-project-button" id="view-crm-project" type="button" aria-haspopup="dialog" aria-controls="crm-project-dialog"><img src="assets/images/open_folder.png" alt="" width="20" height="20"> View Projects <span aria-hidden="true">↗</span></button></div>
+            <div class="va-project-content"><div class="va-project-icon"><img src="assets/images/tao.png" alt="" loading="lazy"></div><div><p class="va-project-label">Training Project</p><h3>CRM &amp; Lead Management</h3><p class="va-project-description">Organized contacts, deals, tasks, and client notes.</p></div></div>
+            <ul class="va-project-tags" aria-label="Tools"><li>HubSpot CRM</li></ul>
+          </article>
+          <article class="va-project-card">
+            <div class="va-project-action"><button class="btn btn-primary va-project-button" id="view-lead-project" type="button" aria-haspopup="dialog" aria-controls="lead-project-dialog"><img src="assets/images/open_folder.png" alt="" width="20" height="20"> View Projects <span aria-hidden="true">↗</span></button></div>
+            <div class="va-project-content"><div class="va-project-icon"><img src="assets/images/Mglass.png" alt="" loading="lazy"></div><div><p class="va-project-label">Training Project</p><h3>Lead Generation &amp; Market Research</h3><p class="va-project-description">Collected business contact information and compiled real estate industry reports from reliable sources.</p></div></div>
+            <ul class="va-project-tags" aria-label="Tools"><li>Google Sheets</li><li>Google Search</li></ul>
+          </article>
+          <article class="va-project-card">
+            <div class="va-project-action"><button class="btn btn-primary va-project-button" id="view-financial-project" type="button" aria-haspopup="dialog" aria-controls="financial-project-dialog"><img src="assets/images/open_folder.png" alt="" width="20" height="20"> View Projects <span aria-hidden="true">↗</span></button></div>
+            <div class="va-project-content"><div class="va-project-icon"><img src="assets/images/coins.png" alt="" loading="lazy"></div><div><p class="va-project-label">Training Project</p><h3>Financial &amp; Administrative Tracking</h3><p class="va-project-description">Tracked invoices, payments, and expense records.</p></div></div>
+            <ul class="va-project-tags" aria-label="Tools"><li>Google Sheets</li><li>Excel</li></ul>
+          </article>
+          <article class="va-project-card">
+            <div class="va-project-action"><button class="btn btn-primary va-project-button" id="view-social-project" type="button" aria-haspopup="dialog" aria-controls="social-project-dialog"><img src="assets/images/open_folder.png" alt="" width="20" height="20"> View Projects <span aria-hidden="true">↗</span></button></div>
+            <div class="va-project-content"><div class="va-project-icon"><img src="assets/images/phone.png" alt="" loading="lazy"></div><div><p class="va-project-label">Training Project</p><h3>Social Media &amp; Website Support</h3><p class="va-project-description">Created a Facebook page, explored inbox features, designed Canva mockups, and created a website using Base44.</p></div></div>
+            <ul class="va-project-tags" aria-label="Tools"><li>Facebook</li><li>Canva</li><li>Base44</li></ul>
+          </article>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="calendar-project-dialog" class="servitech-case-study calendar-project-dialog" aria-labelledby="calendar-project-title">
+      <div class="servitech-case-toolbar"><button id="close-calendar-project" type="button" aria-label="Close calendar project" autofocus>&times;</button></div>
+      <div class="container"><div class="servitech-intro">
+        <p class="servitech-eyebrow">Training Project</p><h2 id="calendar-project-title">Calendar &amp; Schedule Management</h2>
+        <p class="servitech-description">Showcasing practical outputs in calendar organization, appointment scheduling, and task management.</p>
+        <ul class="servitech-tags" aria-label="Tools" role="list"><li>Google Calendar</li><li>Calendly</li><li>Trello</li></ul>
+        <div class="servitech-gallery" role="region" aria-roledescription="carousel" aria-label="Calendar and schedule management screenshots">
+          <button class="servitech-arrow" id="calendar-prev" type="button" aria-label="Previous screenshot"><img src="assets/images/left.png" alt=""></button>
+          <div class="servitech-slides"><button class="servitech-shot calendar-shot" type="button" aria-haspopup="dialog" aria-controls="servitech-lightbox"><img src="assets/images/gcalendar.png" alt="Google Calendar – Schedule Management" loading="lazy"><span class="servitech-zoom-hint" aria-hidden="true">+ View</span></button>
+<button class="servitech-shot calendar-shot" type="button" aria-haspopup="dialog" aria-controls="servitech-lightbox"><img src="assets/images/calendly.png" alt="Calendly – Appointment Booking Setup" loading="lazy"><span class="servitech-zoom-hint" aria-hidden="true">+ View</span></button>
+<button class="servitech-shot calendar-shot" type="button" aria-haspopup="dialog" aria-controls="servitech-lightbox"><img src="assets/images/trello.png" alt="Trello – Task Management Board" loading="lazy"><span class="servitech-zoom-hint" aria-hidden="true">+ View</span></button>
+<button class="servitech-shot calendar-shot" type="button" aria-haspopup="dialog" aria-controls="servitech-lightbox"><img src="assets/images/trello1.png" alt="Trello – Task Details" loading="lazy"><span class="servitech-zoom-hint" aria-hidden="true">+ View</span></button>
+<button class="servitech-shot calendar-shot" type="button" aria-haspopup="dialog" aria-controls="servitech-lightbox"><img src="assets/images/trello2.png" alt="Trello – Task Details" loading="lazy"><span class="servitech-zoom-hint" aria-hidden="true">+ View</span></button></div>
+          <button class="servitech-arrow" id="calendar-next" type="button" aria-label="Next screenshot"><img src="assets/images/right.png" alt=""></button>
+        </div><p id="calendar-status" class="servitech-gallery-status" aria-live="polite" aria-atomic="true"></p>
+      </div></div>
+    </dialog>
+    <dialog id="crm-project-dialog" class="servitech-case-study calendar-project-dialog" aria-labelledby="crm-project-title">
+      <div class="servitech-case-toolbar"><button id="close-crm-project" type="button" aria-label="Close CRM project" autofocus>&times;</button></div>
+      <div class="container"><div class="servitech-intro">
+        <p class="servitech-eyebrow">Training Project</p><h2 id="crm-project-title">CRM &amp; Lead Management</h2>
+        <p class="servitech-description">Showcasing practical experience in contact organization, deal tracking, lead management, and follow-up tasks using HubSpot CRM.</p>
+        <ul class="servitech-tags" aria-label="Tools" role="list"><li>HubSpot CRM</li></ul>
+        <div class="servitech-gallery" role="region" aria-roledescription="carousel" aria-label="CRM and lead management screenshots">
+          <button class="servitech-arrow" id="crm-prev" type="button" aria-label="Previous screenshot"><img src="assets/images/left.png" alt=""></button>
+          <div class="servitech-slides"><button class="servitech-shot crm-shot" type="button" aria-haspopup="dialog" aria-controls="servitech-lightbox"><img src="assets/images/hubspot_contacts.png" alt="HubSpot CRM – Contact Management" loading="lazy"><span class="servitech-zoom-hint" aria-hidden="true">+ View</span></button>
+<button class="servitech-shot crm-shot" type="button" aria-haspopup="dialog" aria-controls="servitech-lightbox"><img src="assets/images/hubspot_contacts1.png" alt="HubSpot CRM – Contact Records" loading="lazy"><span class="servitech-zoom-hint" aria-hidden="true">+ View</span></button>
+<button class="servitech-shot crm-shot" type="button" aria-haspopup="dialog" aria-controls="servitech-lightbox"><img src="assets/images/deals_dboard.png" alt="HubSpot CRM – Deals Dashboard" loading="lazy"><span class="servitech-zoom-hint" aria-hidden="true">+ View</span></button>
+<button class="servitech-shot crm-shot" type="button" aria-haspopup="dialog" aria-controls="servitech-lightbox"><img src="assets/images/deals_dboard1.png" alt="HubSpot CRM – Deal Pipeline Management" loading="lazy"><span class="servitech-zoom-hint" aria-hidden="true">+ View</span></button>
+<button class="servitech-shot crm-shot" type="button" aria-haspopup="dialog" aria-controls="servitech-lightbox"><img src="assets/images/dassociated.png" alt="HubSpot CRM – Deal Associations" loading="lazy"><span class="servitech-zoom-hint" aria-hidden="true">+ View</span></button>
+<button class="servitech-shot crm-shot" type="button" aria-haspopup="dialog" aria-controls="servitech-lightbox"><img src="assets/images/dassociated1.png" alt="HubSpot CRM – Associated Contact Records" loading="lazy"><span class="servitech-zoom-hint" aria-hidden="true">+ View</span></button>
+<button class="servitech-shot crm-shot" type="button" aria-haspopup="dialog" aria-controls="servitech-lightbox"><img src="assets/images/fup_task.png" alt="HubSpot CRM – Follow-up Task Management" loading="lazy"><span class="servitech-zoom-hint" aria-hidden="true">+ View</span></button>
+<button class="servitech-shot crm-shot" type="button" aria-haspopup="dialog" aria-controls="servitech-lightbox"><img src="assets/images/fup_task1.png" alt="HubSpot CRM – Follow-up Task Details" loading="lazy"><span class="servitech-zoom-hint" aria-hidden="true">+ View</span></button></div>
+          <button class="servitech-arrow" id="crm-next" type="button" aria-label="Next screenshot"><img src="assets/images/right.png" alt=""></button>
+        </div><p id="crm-status" class="servitech-gallery-status" aria-live="polite" aria-atomic="true"></p>
+      </div></div>
+    </dialog>
+    <dialog id="lead-project-dialog" class="servitech-case-study calendar-project-dialog" aria-labelledby="lead-project-title">
+      <div class="servitech-case-toolbar"><button id="close-lead-project" type="button" aria-label="Close lead generation project" autofocus>&times;</button></div>
+      <div class="container"><div class="servitech-intro">
+        <p class="servitech-eyebrow">Training Project</p>
+        <h2 id="lead-project-title">Lead Generation &amp; Market Research</h2>
+        <p class="servitech-description">Showcasing business lead generation, contact information research, and industry report compilation.</p>
+        <ul class="servitech-tags" aria-label="Tools" role="list"><li>Google Sheets</li><li>Google Search</li></ul>
+        <section class="lead-document" aria-labelledby="lead-document-title">
+          <div class="lead-document-header">
+            <svg class="lead-sheets-icon" viewBox="0 0 36 44" role="img" aria-label="Google Sheets"><path fill="#0F9D58" d="M4 0h19l9 9v31a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/><path fill="#87CEAC" d="M23 0v9h9z"/><path fill="#fff" d="M8 17h20v17H8zm2 2v3h5v-3zm7 0v3h9v-3zm-7 5v3h5v-3zm7 0v3h9v-3zm-7 5v3h5v-3zm7 0v3h9v-3z"/></svg>
+            <div><h3 id="lead-document-title">Real Estate Lead Database &amp; Industry Reports</h3><p>Google Sheets · View-only access</p></div>
+          </div>
+          <iframe class="lead-sheet-preview" title="Real Estate Lead Database and Industry Reports Google Sheets preview" data-src="https://docs.google.com/spreadsheets/d/14FmhIngtpqu3A8VRcA-eECQLtKPfF_tQVYYRWSD_gok/preview" loading="lazy"></iframe>
+          <div class="lead-document-action">
+            <p>If the preview is unavailable, use the button below to open the sheet.</p>
+            <a class="btn btn-primary" href="https://docs.google.com/spreadsheets/d/14FmhIngtpqu3A8VRcA-eECQLtKPfF_tQVYYRWSD_gok/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">View Google Sheet <span aria-hidden="true">↗</span></a>
+            <p>Opens in a new tab.</p>
+          </div>
+        </section>
+      </div></div>
+    </dialog>
+    <dialog id="financial-project-dialog" class="servitech-case-study calendar-project-dialog" aria-labelledby="financial-project-title">
+      <div class="servitech-case-toolbar"><button id="close-financial-project" type="button" aria-label="Close financial project" autofocus>&times;</button></div>
+      <div class="container"><div class="servitech-intro">
+        <p class="servitech-eyebrow">Training Project</p><h2 id="financial-project-title">Financial &amp; Administrative Tracking</h2>
+        <p class="servitech-description">Showcasing practical skills in invoice correction, payment reconciliation, expense monitoring, and financial documentation.</p>
+        <ul class="servitech-tags" aria-label="Tools" role="list"><li>Google Sheets</li><li>Google Docs</li><li>Canva</li></ul>
+        <div class="financial-grid">
+          <article class="lead-document financial-card">
+            <div class="lead-document-header"><span class="financial-icon" aria-hidden="true">▧</span><div><h3>Invoice Review &amp; Correction</h3><p>PNG image</p></div></div>
+            <p class="financial-description">Reviewed and corrected invoice details, service charges, quantities, and total amounts.</p>
+            <div class="financial-preview"><button class="financial-image-button" id="invoice-preview-button" type="button" aria-label="Enlarge invoice" aria-haspopup="dialog" aria-controls="invoice-viewer"><img id="invoice-preview" src="assets/images/invoice.png" alt="Corrected invoice" loading="lazy"></button><p id="invoice-unavailable" hidden>Invoice preview unavailable.</p></div>
+            <button class="btn btn-primary financial-action" id="invoice-open" type="button" aria-haspopup="dialog" aria-controls="invoice-viewer">View Invoice</button>
+          </article>
+          <article class="lead-document financial-card">
+            <div class="lead-document-header"><span class="financial-icon" aria-hidden="true">▦</span><div><h3>Payment &amp; Reconciliation</h3><p>Google Sheets</p></div></div>
+            <p class="financial-description">Monitored payments, tracked balances, and reconciled financial records.</p>
+            <iframe class="financial-preview" title="Payment and Reconciliation spreadsheet preview" data-src="https://docs.google.com/spreadsheets/d/1GGI8fVwl0pXUFCClaZHxo7bXgJUYwe6imBGhF3C7BQM/preview" loading="lazy"></iframe>
+            <a class="btn btn-primary financial-action" href="https://docs.google.com/spreadsheets/d/1GGI8fVwl0pXUFCClaZHxo7bXgJUYwe6imBGhF3C7BQM/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">View Google Sheet <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="lead-document financial-card">
+            <div class="lead-document-header"><span class="financial-icon" aria-hidden="true">▤</span><div><h3>Client Instruction Conflict</h3><p>Google Docs</p></div></div>
+            <p class="financial-description">Prepared financial documentation and addressed conflicting client instructions professionally.</p>
+            <iframe class="financial-preview" title="Client Instruction Conflict document preview" data-src="https://docs.google.com/document/d/1nBnQLUWWh5WquN6YOkZWJNF3PmqMZy5xm8b8JZfFpUw/preview" loading="lazy"></iframe>
+            <a class="btn btn-primary financial-action" href="https://docs.google.com/document/d/1nBnQLUWWh5WquN6YOkZWJNF3PmqMZy5xm8b8JZfFpUw/edit?tab=t.0" target="_blank" rel="noopener noreferrer">View Google Doc <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="lead-document financial-card">
+            <div class="lead-document-header"><span class="financial-icon" aria-hidden="true">▦</span><div><h3>Expense &amp; Invoice Tracking</h3><p>Google Sheets</p></div></div>
+            <p class="financial-description">Organized expense records, invoice details, and payment information.</p>
+            <iframe class="financial-preview" title="Expense and Invoice Tracking spreadsheet preview" data-src="https://docs.google.com/spreadsheets/d/1aUJwn6faBFG2xcOzJE90_Zg-Lj_4739voIvaCzywsKs/preview" loading="lazy"></iframe>
+            <a class="btn btn-primary financial-action" href="https://docs.google.com/spreadsheets/d/1aUJwn6faBFG2xcOzJE90_Zg-Lj_4739voIvaCzywsKs/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">View Google Sheet <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div></div>
+    </dialog>
+    <dialog id="invoice-viewer" class="invoice-viewer" aria-label="Invoice image viewer">
+      <div class="invoice-viewer-header"><span>Invoice Review &amp; Correction</span><button id="close-invoice-viewer" type="button" aria-label="Close invoice viewer" autofocus>&times;</button></div>
+      <div class="invoice-viewer-content"><img src="assets/images/invoice.png" alt="Corrected invoice"></div>
+    </dialog>
+    <dialog id="social-project-dialog" class="servitech-case-study calendar-project-dialog" aria-labelledby="social-project-title">
+      <div class="servitech-case-toolbar"><button id="close-social-project" type="button" aria-label="Close social media project" autofocus>&times;</button></div>
+      <div class="container"><div class="servitech-intro">
+        <p class="servitech-eyebrow">Training Project</p>
+        <h2 id="social-project-title">Social Media &amp; Website Support</h2>
+        <p class="servitech-description">Showcasing practical skills in social media management, graphic design, content scheduling, and AI-assisted website development.</p>
+        <ul class="servitech-tags" aria-label="Tools" role="list"><li>Canva</li><li>Meta Business Suite</li><li>Base44</li></ul>
+        <section aria-labelledby="social-management-title">
+          <h3 id="social-management-title" class="social-section-title">Social Media Management</h3>
+          <div class="servitech-gallery" role="region" aria-roledescription="carousel" aria-label="Social media management screenshots">
+            <button class="servitech-arrow" id="social-prev" type="button" aria-label="Previous screenshot"><img src="assets/images/left.png" alt=""></button>
+            <div class="servitech-slides">
+              <button class="servitech-shot social-shot" type="button" aria-haspopup="dialog" aria-controls="servitech-lightbox"><img src="assets/images/fb_page.png" alt="Facebook Business Page Setup" loading="lazy"><span class="servitech-zoom-hint" aria-hidden="true">+ View</span></button>
+              <button class="servitech-shot social-shot" type="button" aria-haspopup="dialog" aria-controls="servitech-lightbox"><img src="assets/images/meta_B_suite.png" alt="Meta Business Suite – Inbox Management" loading="lazy"><span class="servitech-zoom-hint" aria-hidden="true">+ View</span></button>
+              <button class="servitech-shot social-shot" type="button" aria-haspopup="dialog" aria-controls="servitech-lightbox"><img src="assets/images/planner.png" alt="Meta Business Suite – Content Planning &amp; Scheduling" loading="lazy"><span class="servitech-zoom-hint" aria-hidden="true">+ View</span></button>
+            </div>
+            <button class="servitech-arrow" id="social-next" type="button" aria-label="Next screenshot"><img src="assets/images/right.png" alt=""></button>
+          </div>
+          <p id="social-status" class="servitech-gallery-status" aria-live="polite" aria-atomic="true"></p>
+        </section>
+        <section aria-labelledby="social-design-title">
+          <h3 id="social-design-title" class="social-section-title">Graphic Design &amp; Website Development</h3>
+          <div class="social-project-grid">
+            <article class="lead-document social-project-card">
+              <div class="lead-document-header"><span class="financial-icon" aria-hidden="true">✎</span><div><h3>Graphic Design &amp; Promotional Materials</h3><p>Canva</p></div></div>
+              <p class="financial-description">Created promotional graphics and branded social media materials.</p>
+              <div class="social-action"><a class="btn btn-primary" href="https://www.canva.com/design/DAHbSIsOr0M/t84xled9UQ7rPgExeTc8Rw/edit" target="_blank" rel="noopener noreferrer">View Canva Designs <span aria-hidden="true">↗</span></a><p>Opens in a new tab.</p></div>
+            </article>
+            <article class="lead-document social-project-card">
+              <div class="lead-document-header"><span class="financial-icon" aria-hidden="true">⌘</span><div><h3>Business Website Development</h3><p>Base44</p></div></div>
+              <p class="financial-description">Developed a business website using AI-assisted development tools, focusing on responsive layouts and content presentation.</p>
+              <div class="social-action"><a class="btn btn-primary" href="https://enchanted-drive-wise-path.base44.app/#programs" target="_blank" rel="noopener noreferrer">Visit Website <span aria-hidden="true">↗</span></a><p>Opens in a new tab.</p></div>
+            </article>
+          </div>
+        </section>
+      </div></div>
+    </dialog>
     <!-- SERVITECH CASE STUDY -->
     <dialog id="servitech-case-study" class="servitech-section servitech-case-study" aria-labelledby="servitech-title">
       <div class="servitech-case-toolbar">
@@ -563,7 +751,6 @@
             <li><a href="#experience">Experience</a></li>
             <li><a href="#education">Education</a></li>
             <li><a href="#development">Development</a></li>
-            <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>
@@ -580,6 +767,45 @@
     </div>
   </footer>
 
+  <dialog id="featured-projects-dialog" class="servitech-case-study featured-dialog" aria-labelledby="featured-title">
+    <div class="servitech-case-toolbar"><button id="close-featured-projects" type="button" aria-label="Close featured projects" autofocus>&times;</button></div>
+    <div class="container"><div class="servitech-intro">
+      <h2 id="featured-title">Featured Projects</h2>
+      <p class="servitech-description featured-description">A collection of hands-on projects showcasing my administrative, research, creative, and technical skills.</p>
+      <section class="featured-section"><h3><img src="assets/images/calendar.png" alt="">Calendar &amp; Schedule Management</h3>
+        <div class="featured-items">
+          <a class="featured-item" href="assets/images/gcalendar.png" target="_blank" rel="noopener noreferrer"><img src="assets/images/gcalendar.png" alt="" loading="lazy"><span>Google Calendar – Schedule Management</span></a>
+          <a class="featured-item" href="assets/images/calendly.png" target="_blank" rel="noopener noreferrer"><img src="assets/images/calendly.png" alt="" loading="lazy"><span>Calendly – Appointment Booking</span></a>
+          <a class="featured-item" href="assets/images/trello.png" target="_blank" rel="noopener noreferrer"><img src="assets/images/trello.png" alt="" loading="lazy"><span>Trello – Task Management</span></a>
+        </div>
+      </section>
+      <section class="featured-section"><h3><img src="assets/images/tao.png" alt="">CRM &amp; Lead Management</h3>
+        <div class="featured-items">
+          <a class="featured-item" href="assets/images/hubspot_contacts.png" target="_blank" rel="noopener noreferrer"><img src="assets/images/hubspot_contacts.png" alt="" loading="lazy"><span>HubSpot Contact Management</span></a>
+          <a class="featured-item" href="assets/images/deals_dboard1.png" target="_blank" rel="noopener noreferrer"><img src="assets/images/deals_dboard1.png" alt="" loading="lazy"><span>Deal Pipeline Management</span></a>
+          <a class="featured-item" href="assets/images/fup_task.png" target="_blank" rel="noopener noreferrer"><img src="assets/images/fup_task.png" alt="" loading="lazy"><span>Follow-up Task Management</span></a>
+        </div>
+      </section>
+      <section class="featured-section"><h3><img src="assets/images/Mglass.png" alt="">Lead Generation &amp; Market Research</h3>
+        <ul class="featured-links"><li>Real Estate Lead Database</li><li>Industry Report Compilation</li></ul>
+        <a class="featured-external" href="https://docs.google.com/spreadsheets/d/14FmhIngtpqu3A8VRcA-eECQLtKPfF_tQVYYRWSD_gok/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">View Google Sheet <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="featured-section"><h3><img src="assets/images/coins.png" alt="">Financial &amp; Administrative Tracking</h3>
+        <div class="featured-financial">
+          <a class="featured-item" href="assets/images/invoice.png" target="_blank" rel="noopener noreferrer"><img src="assets/images/invoice.png" alt="" loading="lazy"><span>Invoice Review &amp; Correction</span></a>
+          <ul class="featured-links"><li><a href="https://docs.google.com/spreadsheets/d/1GGI8fVwl0pXUFCClaZHxo7bXgJUYwe6imBGhF3C7BQM/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">Payment &amp; Reconciliation ↗</a></li><li><a href="https://docs.google.com/document/d/1nBnQLUWWh5WquN6YOkZWJNF3PmqMZy5xm8b8JZfFpUw/edit?tab=t.0" target="_blank" rel="noopener noreferrer">Client Instruction Conflict ↗</a></li><li><a href="https://docs.google.com/spreadsheets/d/1aUJwn6faBFG2xcOzJE90_Zg-Lj_4739voIvaCzywsKs/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">Expense &amp; Invoice Tracking ↗</a></li></ul>
+        </div>
+      </section>
+      <section class="featured-section"><h3><img src="assets/images/phone.png" alt="">Social Media &amp; Website Support</h3>
+        <div class="featured-items">
+          <a class="featured-item" href="assets/images/fb_page.png" target="_blank" rel="noopener noreferrer"><img src="assets/images/fb_page.png" alt="" loading="lazy"><span>Facebook Business Page</span></a>
+          <a class="featured-item" href="assets/images/meta_B_suite.png" target="_blank" rel="noopener noreferrer"><img src="assets/images/meta_B_suite.png" alt="" loading="lazy"><span>Meta Business Suite</span></a>
+          <a class="featured-item" href="assets/images/planner.png" target="_blank" rel="noopener noreferrer"><img src="assets/images/planner.png" alt="" loading="lazy"><span>Content Planning &amp; Scheduling</span></a>
+        </div>
+        <ul class="featured-links featured-social-links"><li><a href="https://www.canva.com/design/DAHbSIsOr0M/t84xled9UQ7rPgExeTc8Rw/edit" target="_blank" rel="noopener noreferrer">Canva Graphic Designs ↗</a></li><li><a href="https://enchanted-drive-wise-path.base44.app/#programs" target="_blank" rel="noopener noreferrer">Base44 Business Website ↗</a></li></ul>
+      </section>
+    </div></div>
+  </dialog>
   <dialog id="resume-dialog" class="resume-dialog" aria-labelledby="resume-dialog-title" aria-describedby="resume-dialog-description">
     <p class="resume-dialog-label">MY RESUME</p>
     <h2 id="resume-dialog-title">Resume Preview</h2>

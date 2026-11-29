@@ -638,6 +638,7 @@ html:has(.resume-dialog[open]) {
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: clamp(24px, 2vw, 32px);
 }
 
@@ -657,6 +658,7 @@ html:has(.resume-dialog[open]) {
 }
 
 .skill-icon {
+  color: var(--color-gold);
   display: block;
   width: 36px;
   height: 36px;
@@ -834,6 +836,10 @@ html:has(.resume-dialog[open]) {
   overflow-wrap: anywhere;
 }
 
+.development-section .experience-details:last-child {
+  margin-bottom: 0;
+}
+
 .development-header {
   display: flex;
   flex-wrap: wrap;
@@ -858,6 +864,26 @@ html:has(.resume-dialog[open]) {
   font-size: 1.5em;
   line-height: 1;
 }
+
+.va-projects-dialog h2 { margin: 0 0 24px; font-size: clamp(26px, 3vw, 40px); }
+#close-va-projects { width: 44px; height: 44px; border: 0; border-radius: 10px; background: #222; color: #fff; font-size: 28px; cursor: pointer; }
+.va-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 20px; }
+.va-project-card:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc((100% - 20px) / 2); justify-self: center; }
+.va-project-card { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 3vw, 36px); border: 1px solid #888; border-radius: 16px; background: var(--color-surface); transition: border-color 250ms ease, box-shadow 250ms ease; }
+.va-project-card:hover { border-color: var(--color-gold); box-shadow: 0 0 14px rgba(212, 175, 55, .25); }
+.va-project-action { display: flex; justify-content: flex-end; }
+.va-project-card .va-project-button { display: inline-flex; align-items: center; width: auto; min-height: 32px; gap: 6px; padding: 5px 10px; font-size: 11px; line-height: 1; opacity: 1; cursor: default; }
+.va-project-button img { width: 16px; height: 16px; object-fit: contain; }
+.va-project-content { display: flex; align-items: flex-start; gap: 16px; }
+.va-project-content > div:last-child { min-width: 0; }
+.va-project-icon { display: grid; place-items: center; flex: 0 0 68px; width: 68px; height: 68px; border-radius: 20px; background: rgba(212, 175, 55, .2); }
+.va-project-icon img { width: 55%; height: 55%; object-fit: contain; }
+.va-project-label { margin: 0 0 4px; color: var(--color-gold); font-size: 12px; font-weight: 700; }
+.va-project-content h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.va-project-description { margin: 6px 0 0; color: var(--color-gray); line-height: 1.4; }
+.va-project-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: auto 0 0; padding: 0; list-style: none; }
+.va-project-tags li { padding: 7px 20px; border: 1px solid var(--color-gold); border-radius: 999px; }
+@media (max-width: 767px) { .va-project-grid { grid-template-columns: 1fr; grid-auto-rows: auto; } .va-project-card:last-child:nth-child(odd) { grid-column: auto; width: 100%; } }
 
 /* ==========================================
    12. EDUCATION SECTION
@@ -1302,6 +1328,7 @@ html:has(.resume-dialog[open]) {
 
   .skills-grid {
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
   }
 
   :root {
@@ -1443,3 +1470,61 @@ html:has(.resume-dialog[open]) {
     transform: none;
   }
 }
+
+#close-calendar-project, #close-crm-project, #close-lead-project, #close-financial-project, #close-social-project { width: 44px; height: 44px; border: 0; border-radius: 10px; background: #222; color: #fff; font-size: 28px; cursor: pointer; }
+.calendar-project-dialog .servitech-description { margin-top: 8px; }
+.calendar-project-dialog :focus-visible { outline: 3px solid #D4AF37; outline-offset: 3px; }
+
+.lead-document { margin-top: 32px; padding: clamp(16px, 2.5vw, 24px); border: 1px solid #D4AF37; border-radius: 16px; background: #181818; }
+.lead-document-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.lead-sheets-icon { flex: 0 0 36px; width: 36px; height: 44px; }
+.lead-document-header h3 { margin: 0; font-size: clamp(18px, 2vw, 22px); }
+.lead-document-header p, .lead-document-action p { margin: 4px 0 0; color: #B8B8B8; font-size: 13px; }
+.lead-sheet-preview { display: block; width: 100%; height: clamp(300px, 50vh, 560px); border: 1px solid #D4AF3770; border-radius: 10px; background: #222; }
+.lead-document-action { margin-top: 20px; text-align: center; }
+.lead-document-action .btn { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 767px) { .lead-sheet-preview { height: 350px; } }
+.financial-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
+.financial-card { display: flex; flex-direction: column; margin: 0; transition: border-color 180ms ease, box-shadow 180ms ease; }
+.financial-card:hover { border-color: #e5c65c; box-shadow: 0 4px 20px #0005; }
+.financial-icon { display: grid; place-items: center; flex: 0 0 40px; height: 44px; border: 1px solid #D4AF37; border-radius: 8px; color: #D4AF37; font-size: 26px; }
+.financial-description { color: #B8B8B8; line-height: 1.5; margin: 0 0 16px; }
+.financial-preview { width: 100%; height: 300px; border: 1px solid #D4AF3770; border-radius: 10px; background: #222; overflow: hidden; }
+div.financial-preview { display: grid; place-items: center; color: #B8B8B8; }
+.financial-image-button { width: 100%; height: 100%; padding: 8px; border: 0; background: transparent; cursor: zoom-in; }
+.financial-image-button img { width: 100%; height: 100%; object-fit: contain; }
+.financial-action { align-self: flex-start; margin-top: auto; position: relative; top: 16px; margin-bottom: 16px; }
+.invoice-viewer { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 20px; border: 0; background: #0D0D0Ded; color: #fff; }
+.invoice-viewer[open] { display: flex; flex-direction: column; gap: 12px; }
+.invoice-viewer::backdrop { background: #000b; }
+.invoice-viewer-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.invoice-viewer-header button { width: 44px; height: 44px; border: 1px solid #D4AF3770; border-radius: 10px; background: #222; color: #fff; font-size: 26px; cursor: pointer; }
+.invoice-viewer-content { flex: 1; min-height: 0; overflow: auto; text-align: center; }
+.invoice-viewer-content img { max-width: 100%; height: auto; }
+@media (max-width: 767px) { .financial-grid { grid-template-columns: 1fr; } }
+.social-section-title { margin: 36px 0 0; font-size: clamp(21px, 2vw, 26px); }
+.social-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.social-project-card { display: flex; flex-direction: column; margin: 0; }
+.social-action { margin-top: auto; }
+.social-action p { margin: 6px 0 0; color: #B8B8B8; font-size: 13px; }
+@media (max-width: 767px) { .social-project-grid { grid-template-columns: 1fr; } }
+/* Featured projects overview */
+#close-featured-projects { width: 44px; height: 44px; border: 0; border-radius: 10px; background: #222; color: #fff; font-size: 28px; cursor: pointer; }
+.featured-description { margin-top: 8px; }
+.featured-section { padding: 24px 0; border-top: 1px solid #ffffff24; }
+.featured-section:last-child { padding-bottom: 0; }
+.featured-section h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font-size: clamp(18px, 2vw, 23px); }
+.featured-section h3 img { width: 30px; height: 30px; object-fit: contain; }
+.featured-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.featured-item { display: flex; flex-direction: column; gap: 8px; min-width: 0; color: #fff; font-size: 14px; text-decoration: none; }
+.featured-item img { width: 100%; height: 120px; object-fit: contain; border: 1px solid #d4af3766; border-radius: 10px; background: #111; transition: border-color 180ms ease; }
+.featured-item:hover img { border-color: #D4AF37; }
+.featured-item:hover span, .featured-links a:hover, .featured-external:hover { color: #e5c65c; }
+.featured-links { margin: 0; padding-left: 1.25em; color: #ddd; line-height: 1.8; }
+.featured-links li::marker { color: #D4AF37; }
+.featured-links a, .featured-external { color: #D4AF37; }
+.featured-external { display: inline-block; margin-top: 10px; }
+.featured-financial { display: grid; grid-template-columns: minmax(0, 1fr) 2fr; gap: 20px; align-items: start; }
+.featured-social-links { margin-top: 14px; }
+.featured-dialog :focus-visible { outline: 3px solid #D4AF37; outline-offset: 3px; }
+@media (max-width: 600px) { .featured-items { grid-template-columns: repeat(2, minmax(0, 1fr)); } .featured-financial { grid-template-columns: 1fr; } .featured-financial .featured-item { max-width: 220px; } }
