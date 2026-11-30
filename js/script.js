@@ -12,7 +12,7 @@ window.addEventListener('pageshow', (event) => {
 
 const header = document.querySelector('.site-header');
 const menuToggle = document.querySelector('#menu-toggle');
-const navLinks = [...document.querySelectorAll('.nav-links a')];
+const navLinks = [...document.querySelectorAll('.nav-links a:not(#nav-featured-projects)')];
 const sections = navLinks
   .map((link) => document.getElementById(link.hash.slice(1)))
   .filter(Boolean);
@@ -53,7 +53,13 @@ function updateActiveSection() {
 }
 
 document.querySelectorAll('.navbar a[href^="#"]').forEach((link) => {
-  link.addEventListener('click', () => {
+  link.addEventListener('click', (event) => {
+    if (link.id === 'nav-featured-projects') {
+      event.preventDefault();
+      menuToggle.checked = false;
+      openFeaturedProjects(link);
+      return;
+    }
     const target = document.getElementById(link.hash.slice(1));
     if (!target) return;
 
@@ -431,15 +437,18 @@ socialShots.forEach((shot, index) => shot.addEventListener('click', () => {
 const featuredDialog = document.querySelector('#featured-projects-dialog');
 const featuredTrigger = document.querySelector('#view-featured-projects');
 let featuredOverflow = '';
-featuredTrigger.addEventListener('click', () => {
+let featuredOpener = featuredTrigger;
+function openFeaturedProjects(opener) {
+  featuredOpener = opener;
   featuredOverflow = document.body.style.overflow;
   document.body.style.overflow = 'hidden';
   featuredDialog.showModal();
   featuredDialog.scrollTop = 0;
-});
+}
+featuredTrigger.addEventListener('click', () => openFeaturedProjects(featuredTrigger));
 document.querySelector('#close-featured-projects').addEventListener('click', () => featuredDialog.close());
 featuredDialog.addEventListener('close', () => {
   document.body.style.overflow = featuredOverflow;
-  featuredTrigger.focus({ preventScroll: true });
+  featuredOpener.focus({ preventScroll: true });
 });
 onBackdropClick(featuredDialog);
