@@ -12,7 +12,7 @@ window.addEventListener('pageshow', (event) => {
 
 const header = document.querySelector('.site-header');
 const menuToggle = document.querySelector('#menu-toggle');
-const navLinks = [...document.querySelectorAll('.nav-links a:not(#nav-featured-projects)')];
+const navLinks = [...document.querySelectorAll('.nav-links a')];
 const sections = navLinks
   .map((link) => document.getElementById(link.hash.slice(1)))
   .filter(Boolean);
@@ -54,12 +54,6 @@ function updateActiveSection() {
 
 document.querySelectorAll('.navbar a[href^="#"]').forEach((link) => {
   link.addEventListener('click', (event) => {
-    if (link.id === 'nav-featured-projects') {
-      event.preventDefault();
-      menuToggle.checked = false;
-      openFeaturedProjects(link);
-      return;
-    }
     const target = document.getElementById(link.hash.slice(1));
     if (!target) return;
 
