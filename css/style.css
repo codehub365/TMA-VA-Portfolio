@@ -366,6 +366,14 @@ html:has(.resume-dialog[open]) {
   gap: 12px;
 }
 
+#bootcamp-projects-dialog .resume-dialog-actions {
+  margin-top: 24px;
+}
+
+#bootcamp-dialog-description {
+  color: var(--color-gray);
+}
+
 .resume-dialog-actions .btn {
   flex: 1 1 150px;
   min-height: 48px;

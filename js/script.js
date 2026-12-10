@@ -83,6 +83,12 @@ function onBackdropClick(dialog, close = () => dialog.close()) {
         || event.clientY < bounds.top || event.clientY > bounds.bottom)) close();
   });
 }
+const bootcampProjectsDialog = document.querySelector('#bootcamp-projects-dialog');
+const bootcampProjectsTrigger = document.querySelector('#view-bootcamp-projects');
+bootcampProjectsTrigger.addEventListener('click', () => bootcampProjectsDialog.showModal());
+onBackdropClick(bootcampProjectsDialog);
+bootcampProjectsDialog.addEventListener('close', () => bootcampProjectsTrigger.focus({ preventScroll: true }));
+
 const resumeDialog = document.querySelector('#resume-dialog');
 const downloadResume = document.querySelector('#download-resume');
 

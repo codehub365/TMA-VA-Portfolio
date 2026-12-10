@@ -345,6 +345,15 @@
       </div>
     </section>
 
+    <dialog id="bootcamp-projects-dialog" class="resume-dialog" aria-labelledby="bootcamp-dialog-title" aria-describedby="bootcamp-dialog-description">
+      <p class="resume-dialog-label">DATA ANALYTICS BOOTCAMP</p>
+      <h2 id="bootcamp-dialog-title">Projects in Progress</h2>
+      <p id="bootcamp-dialog-description">These projects are expected to be completed from December 19, 2026 onwards. Please check back for updates.</p>
+      <form method="dialog" class="resume-dialog-actions">
+        <button class="btn btn-primary" type="submit">Close</button>
+      </form>
+    </dialog>
+
     <!-- EDUCATION -->
     <section id="education" class="experience-section education-section" aria-labelledby="education-title">
       <div class="container">
@@ -448,11 +457,11 @@
                   <p class="experience-dates">In Progress · Expected Completion: <time datetime="2026-12-19">December 19, 2026</time></p>
                 </div>
               </div>
-              <a class="btn btn-primary development-projects" href="#projects">
+              <button class="btn btn-primary development-projects" id="view-bootcamp-projects" type="button" aria-haspopup="dialog" aria-controls="bootcamp-projects-dialog">
                 <img src="assets/images/open_folder.png" alt="" class="btn-icon" width="28" height="28">
                 <span>View Projects</span>
                 <span class="development-arrow" aria-hidden="true">↗</span>
-              </a>
+              </button>
             </div>
 
             <ul class="experience-details" role="list">
